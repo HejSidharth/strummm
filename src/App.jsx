@@ -94,6 +94,7 @@ function App() {
           >
             <div className="max-w-3xl mx-auto px-6 sm:px-8 lg:px-12 pb-24">
               {/* Header */}
+              <a className="inline-block mt-6 underline" href="/">← Note trainer</a>
               <motion.header
                 initial={{ opacity: 0, y: -20 }}
                 animate={{ opacity: 1, y: 0 }}
