@@ -6,6 +6,7 @@ import {
   Search,
   Music,
   Guitar,
+  Target,
   Youtube,
   ExternalLink,
 } from "lucide-react";
@@ -25,11 +26,12 @@ import ChordCard from "./components/ChordCard";
 import LoadingScreen from "./components/LoadingScreen";
 import SongList from "./components/SongList";
 import SongViewer from "./components/SongViewer";
+import Trainer from "./Trainer";
 
 function App() {
   const [isLoading, setIsLoading] = useState(true);
   const [isDark, setIsDark] = useState(true);
-  const [view, setView] = useState("chords"); // "chords" or "songs"
+  const [view, setView] = useState("chords");
   const [selectedSong, setSelectedSong] = useState(null);
   const [searchQuery, setSearchQuery] = useState("");
   const [songSearchQuery, setSongSearchQuery] = useState("");
@@ -94,7 +96,6 @@ function App() {
           >
             <div className="max-w-3xl mx-auto px-6 sm:px-8 lg:px-12 pb-24">
               {/* Header */}
-              <a className="inline-block mt-6 underline" href="/">← Note trainer</a>
               <motion.header
                 initial={{ opacity: 0, y: -20 }}
                 animate={{ opacity: 1, y: 0 }}
@@ -142,7 +143,7 @@ function App() {
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.5, delay: 0.25 }}
-                className="pt-6 flex gap-2 border-b border-border"
+                className="pt-6 flex gap-2 border-b border-border max-sm:[&>button]:px-2 max-sm:[&>button]:flex-1"
               >
                 <Button
                   variant="ghost"
@@ -175,7 +176,21 @@ function App() {
                   <Music className="w-4 h-4 mr-2" />
                   Songs
                 </Button>
+                <Button
+                  variant="ghost"
+                  onClick={() => setView("practice")}
+                  className={`font-newsreader border-b-2 ${
+                    view === "practice"
+                      ? "border-yellow-500 text-yellow-500"
+                      : "border-transparent text-muted-foreground md:hover:text-yellow-500"
+                  }`}
+                >
+                  <Target className="w-4 h-4 mr-2" />
+                  Practice
+                </Button>
               </motion.div>
+
+              {view === "practice" && <Trainer />}
 
               {/* Songs View */}
               {view === "songs" && (
@@ -319,6 +334,7 @@ function App() {
 
             {/* Quick Navigation Dock */}
             <motion.div
+              hidden={view === "practice"}
               initial={{ opacity: 0, y: 50 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, delay: 0.8 }}
